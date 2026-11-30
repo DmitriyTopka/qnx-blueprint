@@ -19,8 +19,9 @@ YAML, the contract.
   policy. Booted in secure mode, the kernel refuses a connection the contract
   does not allow: `cockpit: cannot open cockpit-gps: Operation not permitted`.
 
-System Profiler shows you a trace. Blueprint knows what the trace should look
-like and tells you where it does not.
+Blueprint starts from a written design of your system: who talks to whom,
+and how fast each reply must come back. It checks every kernel trace against
+that design and tells you exactly where the two disagree.
 
 ![One contract, checked in CI against the kernel trace and enforced by the kernel as a security policy](docs/img/how-it-works.svg)
 

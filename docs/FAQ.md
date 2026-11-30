@@ -1,9 +1,9 @@
 # Questions people ask about Blueprint
 
-## How is this different from System Profiler or Perfetto?
+## What does Blueprint check that a trace alone cannot tell you?
 
-Those show you a trace and leave the judging to you. Blueprint starts from a
-written design, the contract, and reports where the trace departs from it.
+A trace records what happened. Blueprint starts from a written design of what
+should happen, the contract, and reports every place where the two differ.
 It gives an exit code, so a regression fails a build without anyone opening
 a timeline. When you do want the timeline, `--perfetto` writes one with every
 message drawn as an arrow.
