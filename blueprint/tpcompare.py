@@ -23,7 +23,8 @@ from . import ipc, kev
 LINE = re.compile(r"^t:0x([0-9a-f]+) CPU:(\d+) (\S+)\s+:(\S+)\s*(.*)$")
 FAMILY = {"CONTROL": kev.CLASS_CONTROL, "KER_CALL": kev.CLASS_KER_CALL, "KER_EXIT": kev.CLASS_KER_CALL,
           "INTERRUPT": kev.CLASS_INT, "THREAD": kev.CLASS_PR_TH, "PROCESS": kev.CLASS_PR_TH,
-          "SYSTEM": kev.CLASS_SYSTEM, "USER": kev.CLASS_USER, "COMM": kev.CLASS_COMM}
+          "SYSTEM": kev.CLASS_SYSTEM, "USER": kev.CLASS_USER, "USREVENT": kev.CLASS_USER,
+          "COMM": kev.CLASS_COMM}
 ARG = re.compile(r"(\w+):(0x[0-9a-fA-F]+|-?\d+)")
 
 Key = Tuple[int, int, int, Optional[Tuple]]
