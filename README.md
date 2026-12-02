@@ -410,6 +410,11 @@ extra or different. The table is in [docs/TRACEPRINTER.md](docs/TRACEPRINTER.md)
 and `python -m blueprint.tpcompare run.kev run.tp` does the same for your own
 trace.
 
+The same check on real hardware: nine traces that two other open projects
+recorded on Raspberry Pi 4B and 5 boards, 4,188,006 events, and the parser
+agrees with `traceprinter` on all of them
+([docs/TRACEPRINTER.md](docs/TRACEPRINTER.md#traces-from-other-projects-on-real-boards)).
+
 ## Limits
 
 - Times come from the trace clock. Under QEMU emulation they are inflated, so
