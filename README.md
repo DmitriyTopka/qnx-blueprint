@@ -407,8 +407,9 @@ Every trace in the repository was also printed with QNX's own `traceprinter`
 on the target and compared with Blueprint's reading, event by event: 1,071,509
 events on x86_64 and aarch64, with and without wide mode and in secure mode, and not one missing,
 extra or different. The table is in [docs/TRACEPRINTER.md](docs/TRACEPRINTER.md),
-and `python -m blueprint.tpcompare run.kev run.tp` does the same for your own
-trace.
+`python tools/check_traceprinter.py` repeats all 25 comparisons from the
+printouts kept in the repository, and `python -m blueprint.tpcompare run.kev run.tp`
+does the same for your own trace.
 
 The same check on real hardware: nine traces that two other open projects
 recorded on Raspberry Pi 4B and 5 boards, 4,188,006 events, and the parser

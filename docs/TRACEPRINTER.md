@@ -32,7 +32,13 @@ Every trace in this repository was printed with `traceprinter -f` from QNX SDP 8
 
 In all, 1,071,509 events in 25 traces, 895,853 of them compared in detail: no event missing, none extra, no detail different.
 
-Three of the printouts are kept compressed in `tests/data/traceprinter/`, and `tests/test_traceprinter.py` runs the comparison on every push.
+All 25 printouts are kept compressed in `tests/data/traceprinter/` (10 MB), so the whole table can be repeated without a QNX target or SDP:
+
+```
+python tools/check_traceprinter.py
+```
+
+It prints one line per trace and the totals above, in about 9 seconds on an M2 Mac. The four secure-mode printouts were made again on 02.12.2026 from the same `.kev` files with the SDP 8.0 `traceprinter` on the host, since the ones printed on the target were not kept. Three of the printouts are also compared by `tests/test_traceprinter.py` on every push.
 
 ## Traces from other projects, on real boards
 
