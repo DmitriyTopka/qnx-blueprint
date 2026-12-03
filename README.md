@@ -6,6 +6,14 @@ One contract, two enforcers: Blueprint checks a QNX 8.0 system against its
 message architecture in CI, and turns the same file into a security policy
 the kernel enforces.
 
+Why it matters: in 2025 more than a million cars were recalled because the
+rear camera picture could freeze on the centre screen while the driver was
+backing up (NHTSA campaign 25V-315). The camera was fine; the software between
+the camera and the screen was not. The carmaker pays to fix every one of those
+cars, and a slow fix costs more: in November 2024 the same carmaker agreed to a
+penalty of up to $165 million for moving too slowly on an earlier rear-camera
+recall ([NHTSA consent order](https://www.nhtsa.gov/sites/nhtsa.gov/files/2024-11/ford-consent-order-web.pdf)).
+
 A QNX system is a set of processes that talk through synchronous messages. The
 design usually lives in someone's head or on a whiteboard: display asks nav,
 nav asks gps, nobody calls back up the chain, and a dead camera must not take
