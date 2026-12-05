@@ -1,0 +1,49 @@
+# Learning session 1 on the develop image (ssh -p 2250), 5 December 2026
+# qpp-secpol-start.sh; sleep 25; pidin -f anJ | grep -E "qpp|sample|echo-act"; for f in /tmp/qpp-logs/*; do echo "== $f"; tail -4 $f; done; slay -Q -s KILL qpp echo-actuator; pidin | grep -c sample; exit
+  757782 system/bin/qpp                                                                   SIGWAITINFO    
+  757782 system/bin/qpp                                                                   RECEIVE        
+  757782 system/bin/qpp                                                                   RECEIVE        
+  757782 system/bin/qpp                                                                   RECEIVE        
+  757782 system/bin/qpp                                                                   RECEIVE        
+  790551 system/bin/echo-actuator                                                         SIGWAITINFO    
+  790551 system/bin/echo-actuator                                                         SIGWAITINFO    
+  790552 system/bin/sample-signal-consumer                                                SIGWAITINFO    
+== /tmp/qpp-logs/consumer-act.log
+Running Actuation Sample...
+Opened actuator /dev/signal/Vehicle/Cabin/HVAC/Purifier/CleaningCycleTime?control
+Wrote actuator request 2 bytes. Value: 2000
+Finished Actuation Sample!
+== /tmp/qpp-logs/consumer-poll.log
+	Size: 2 bytes
+	Value: 2009
+
+New value for== /tmp/qpp-logs/echo-actuator.log
+== /tmp/qpp-logs/publisher.log
+	Wrote 2 bytes. Value: 2016
+	Wrote 2 bytes. Value: 2017
+	Wrote 2 bytes. Value: 2018
+Finished Publisher Sample!
+== /tmp/qpp-logs/qpp.log
+== /tmp/qpp-logs/start.log
+qpp ready after 3 polls
+control write ok
+1
+
+# Learning session 2: what the secure system must also do (ssh, scp both ways, pidin, slay, md5sum)
+# uname -a; md5sum /proc/boot/secpol.bin; ls -l /dev/secpolgenerate; pidin -f anT | grep -E "qpp|sample|echo-act|ksh|sh "; ls /tmp/qpp-logs; slay -Q -s KILL sample-signal-consumer; cat /tmp/qpp-logs/start.log; date; exit
+QNX noname 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+ac2dd784dcbeb1eda509dc7e2575fecc  /proc/boot/secpol.bin
+total 0
+-rw-r--r--  1 root root 0 2026-12-05 08:51 control
+-r--r--r--  1 root root 0 2026-12-05 08:49 errors
+-r--r--r--  1 root root 0 2026-12-05 08:51 policy
+nrw-rw-rw-  1 root root 0 2026-12-05 08:49 request
+-r--r--r--  1 root root 0 2026-12-05 08:51 unused
+  126983 proc/boot/ksh                                                                     1 
+  987156 bin/sh                                                                            1 
+consumer-act.log   echo-actuator.log  qpp.log
+consumer-poll.log  publisher.log      start.log
+qpp ready after 3 polls
+control write ok
+Sat Dec  5 08:51:19 UTC 2026
+(from qnx-qemu: scp up and down, then ssh root@localhost true: exit 0)

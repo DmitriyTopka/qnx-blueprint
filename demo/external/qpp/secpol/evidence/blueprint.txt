@@ -1,0 +1,24 @@
+$ blueprint secpol -c demo/external/qpp/blueprint.yaml --attach qpp=/dev/signal -o demo/external/qpp/secpol/qpp-contract.secpol
+wrote demo/external/qpp/secpol/qpp-contract.secpol
+(regenerated now: byte for byte the same file)
+
+$ blueprint secpol -c demo/external/qpp/blueprint.yaml --check demo/external/qpp/secpol/learned-aarch64.secpol
+PASS: demo/external/qpp/secpol/learned-aarch64.secpol 0 errors, 0 warnings against demo/external/qpp/blueprint.yaml
+
+$ blueprint secpol -c demo/external/qpp/blueprint.yaml --check demo/external/qpp/secpol/secure-aarch64.secpol
+PASS: demo/external/qpp/secpol/secure-aarch64.secpol 0 errors, 0 warnings against demo/external/qpp/blueprint.yaml
+
+$ blueprint check demo/external/qpp/secpol/evidence/qpp-secure.kev.gz -c demo/external/qpp/blueprint.yaml
+PASS: qpp 0 errors, 0 warnings (demo/external/qpp/secpol/evidence/qpp-secure.kev.gz)
+
+$ python demo/external/qpp/secpol/count-refusals.py demo/external/qpp/secpol/evidence/qpp-secure.kev.gz
+client                            pid  server       errno  count
+sh                             704533  qpp              1     99
+total refused ConnectAttach: 99
+
+$ blueprint init demo/external/qpp/secpol/evidence/qpp-secure.kev.gz --system qpp-secure   (edges only; the reply budget lines are left out)
+processes: [echo-actuator, qpp, sample-signal-consumer, sample-signal-publisher]
+allow:
+  - echo-actuator -> qpp          # 10 messages
+  - sample-signal-consumer -> qpp  # 55 messages
+  - sample-signal-publisher -> qpp  # 56 messages, 1 errors

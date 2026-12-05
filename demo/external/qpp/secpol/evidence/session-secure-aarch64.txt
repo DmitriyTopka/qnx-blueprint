@@ -1,0 +1,42 @@
+# Session on the secure image (ssh -p 2251), 5 December 2026
+# uname -a
+QNX noname 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+# ls -l /dev/secpolgenerate
+ls: /dev/secpolgenerate: No such file or directory
+# md5sum /proc/boot/secpol.bin
+9301366ad0b2b87cd86635497559937f  /proc/boot/secpol.bin
+# tracelogger -w -s 32 -f /tmp/qpp-secure.kev >/tmp/tracelogger.log 2>&1 & sleep 1; qpp-secpol-start.sh; sleep 34
+[1] 692244
+/system/bin/qpp-secpol-start.sh[17]: cannot create /dev/signal/Vehicle/ADAS/ABS/IsEnabled?control,text: Operation not permitted
+[1] + Done                 tracelogger -w -s 32 -f /tmp/qpp-secure.kev > /
+# cat /tmp/qpp-logs/start.log
+qpp ready after 100 polls
+# tail -3 /tmp/qpp-logs/publisher.log
+	Wrote 2 bytes. Value: 2017
+	Wrote 2 bytes. Value: 2018
+Finished Publisher Sample!
+# tail -4 /tmp/qpp-logs/consumer-act.log
+Running Actuation Sample...
+Opened actuator /dev/signal/Vehicle/Cabin/HVAC/Purifier/CleaningCycleTime?control
+Wrote actuator request 2 bytes. Value: 2000
+Finished Actuation Sample!
+# grep -c "Wrote" /tmp/qpp-logs/publisher.log
+23
+# grep -c "New value" /tmp/qpp-logs/consumer-poll.log
+23
+# cat /tmp/qpp-logs/qpp.log /tmp/qpp-logs/echo-actuator.log
+# cat /tmp/tracelogger.log; ls -l /tmp/qpp-secure.kev
+-rw-r--r--  1 root root 21498140 2026-12-05 08:57 /tmp/qpp-secure.kev
+# traceprinter -f /tmp/qpp-secure.kev | grep -c "CONNECT_ATTACH.*errno:1"
+99
+# echo false > "/dev/signal/Vehicle/ADAS/ABS/IsEnabled?control,text"
+sh: cannot create /dev/signal/Vehicle/ADAS/ABS/IsEnabled?control,text: Operation not permitted
+# cat "/dev/signal/Vehicle/Cabin/Temperature?text"
+cat: /dev/signal/Vehicle/Cabin/Temperature?text: Operation not permitted
+# ls /dev/signal
+ls: /dev/signal: Operation not permitted
+# pidin -p qpp -p echo-actuator
+     pid tid name                         prio STATE          Blocked                     
+ 1544215   1 system/bin/echo-actuator      10r SIGWAITINFO                                
+ 1544215   2 system/bin/echo-actuator      10r SIGWAITINFO                                
+# exit

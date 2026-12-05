@@ -1,0 +1,9 @@
+$ secpolcompile -o /tmp/qpp-contract.bin qpp-contract.secpol
+exit 0
+$ secpolcompile -o /tmp/learned-aarch64.bin learned-aarch64.secpol
+exit 0
+$ secpolcompile -o /tmp/secure-aarch64.bin secure-aarch64.secpol
+exit 0
+
+$ md5sum /tmp/secure-aarch64.bin
+9301366ad0b2b87cd86635497559937f  /tmp/secure-aarch64.bin

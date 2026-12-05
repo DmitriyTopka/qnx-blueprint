@@ -1,0 +1,21 @@
+# develop image (learning), /Users/sirenamc/qnxprojects/ext/qpp-sec-a64/dev/output/options
+OPT_ARCH='aarch64le'
+OPT_POLICY='none'
+OPT_SECPOL='develop'
+OPT_TYPE='qemu'
+
+# secure image, /Users/sirenamc/qnxprojects/ext/qpp-sec-a64/sec/output/options
+OPT_ARCH='aarch64le'
+OPT_POLICY='/Users/sirenamc/qnxprojects/ext/qpp-sec-a64/policy/secure-aarch64.secpol'
+OPT_SECPOL='secure'
+OPT_TYPE='qemu'
+
+# local/snippets/system_files.custom (both images)
+[perms=755] bin/traceprinter=usr/bin/traceprinter
+[perms=755] bin/qpp=/Users/sirenamc/qnxprojects/ext/qpp/qpp/nto/aarch64/o.le/qpp
+[perms=755] bin/echo-actuator=/Users/sirenamc/qnxprojects/ext/qpp/signal-framework/connectors/echo-actuator/nto/aarch64/o.le/echo-actuator
+[perms=755] bin/sample-signal-publisher=/Users/sirenamc/qnxprojects/ext/qpp/signal-framework/samples/sample-signal-publisher/nto-aarch64/le/sample-signal-publisher
+[perms=755] bin/sample-signal-consumer=/Users/sirenamc/qnxprojects/ext/qpp/signal-framework/samples/sample-signal-consumer/nto-aarch64/le/sample-signal-consumer
+[perms=755] bin/qpp-secpol-start.sh=/Users/sirenamc/qnxprojects/ext/qpp-sec-a64/files/qpp-secpol-start.sh
+[perms=644] etc/qpp/signal_catalog.json=/Users/sirenamc/qnxprojects/ext/qpp/signal-framework/signal-service/etc/signal_catalog.json
+[perms=644] etc/qpp/echo-actuator.json=/Users/sirenamc/qnxprojects/ext/qpp/signal-framework/connectors/echo-actuator/etc/echo-actuator.json
