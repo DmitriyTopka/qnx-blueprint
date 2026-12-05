@@ -44,6 +44,25 @@ class Draft(unittest.TestCase):
         self.assertIn(("display", "gps"), con.allow)
         self.assertIn("Delete every edge you did not design", text)
 
+    def test_two_copies_of_one_program_go_into_the_draft(self):
+        # Found on public traces of other projects: init left out "x -> x" and check then
+        # failed the draft on the very trace it came from with unexpected-edge.
+        real_build = init_contract.topology.build
+
+        def build(model, only=None, snap=None):
+            topo = real_build(model, only, snap)
+            topo.edges[("camera", "camera")] = init_contract.topology.Edge("camera", "camera", {7}, 2, 2)
+            return topo
+
+        init_contract.topology.build = build
+        try:
+            con, text, _ = draft("ok")
+        finally:
+            init_contract.topology.build = real_build
+        self.assertIn(("camera", "camera"), con.allow)
+        self.assertRegex(text, r"- camera -> camera +# 2 messages, same program")
+        self.assertEqual(con.allow - {("camera", "camera")}, DESIGNED.allow)
+
     def test_budgets_have_headroom_and_round_numbers(self):
         con, text, _ = draft("ok")
         self.assertIn("slowest reply seen", text)

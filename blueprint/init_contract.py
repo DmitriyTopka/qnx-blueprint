@@ -117,9 +117,9 @@ def draft(trace: kev.Trace, model: ipc.IpcModel, processes: List[str], source: s
         "allow:",
     ]
     for (client, server), e in sorted(topo.edges.items()):
-        if client == server:
-            continue
         extra = []
+        if client == server:   # two copies of one program, or a process calling its own channel
+            extra.append("same program")
         if e.errors:
             extra.append(f"{e.errors} errors")
         if e.open:
@@ -128,7 +128,7 @@ def draft(trace: kev.Trace, model: ipc.IpcModel, processes: List[str], source: s
         edge = f"{client} -> {server}"
         plain = _q(client) == client and _q(server) == server   # both plain names: no quotes needed
         lines.append(_comment(f"  - {edge if plain else _q(edge)}", note))
-    if not any(c != s for c, s in topo.edges):
+    if not topo.edges:
         lines.append("  []  # the trace shows no messages between these processes")
     budgets = {server: _nice(max(v) * headroom) for server, v in lat.items() if v}
     if budgets:
