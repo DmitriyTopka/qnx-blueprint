@@ -27,6 +27,16 @@ YAML, the contract.
   policy. Booted in secure mode, the kernel refuses a connection the contract
   does not allow: `cockpit: cannot open cockpit-gps: Operation not permitted`.
 
+**On code we did not write.** BlackBerry's open-source
+[QNX POSIX Publish Subscribe](https://github.com/qnx/qnx-posix-publish-subscribe)
+got its contract from `blueprint init` on a healthy trace. When the qpp server
+is stopped, no client reconnects and the consumer waits with no error;
+Blueprint names the stopped server. Then the same contract became the policy
+of a secure aarch64 image: qpp, its publisher and its consumers ran with no
+refusals, and the shell, which the contract never lists, got
+`Operation not permitted` on all 99 attempts
+([evidence](demo/external/qpp/secpol/evidence)).
+
 Blueprint starts from a written design of your system: who talks to whom,
 and how fast each reply must come back. It checks every kernel trace against
 that design and tells you exactly where the two disagree.
@@ -37,6 +47,9 @@ that design and tells you exactly where the two disagree.
 scenario and the codelab are at
 [dmitriytopka.github.io/qnx-blueprint](https://dmitriytopka.github.io/qnx-blueprint/).
 A 2:52 video of all of it: [youtu.be/rqJFxPH5Bjs](https://youtu.be/rqJFxPH5Bjs).
+Public since 3 November 2026 and submitted on 4 November; the codelab has been
+open in the QNX codelabs repository as
+[pull request #74](https://github.com/qnx/codelabs/pull/74) since 13 November.
 
 A PASS means this trace broke none of the contract's rules. It says nothing about
 paths the trace never exercised, and waits that began before the trace need a
@@ -50,7 +63,7 @@ Links point at release v0.3.2, so the lines stay where they are.
 |---|---|---|
 | Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; 137 tests |
 | Design | `blueprint demo`, [the reports](https://dmitriytopka.github.io/qnx-blueprint/), [`action.yml`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/action.yml) | one command with no target: after a clean `pip install` it writes 15 HTML reports in 3.6 s on an M2 Mac; JUnit XML and a GitHub Action for CI |
-| Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/socketcan) | two BlackBerry systems we did not write: a stopped server found, and eight weak spots in Blueprint fixed on their traces |
+| Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/socketcan) | two BlackBerry systems we did not write: a stopped server found, and eight weak spots in Blueprint fixed on their traces; on the main branch, the same BlackBerry service runs under the policy its contract wrote, with the shell refused ([qpp/secpol](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp/secpol)) |
 | Innovation & AI Creativity | [`explain.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/explain.py), [`review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/review.py), [`mcp_server.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/mcp_server.py) | Claude explains and reviews but never judges: the 14 explanations and one review on record cite 140 trace events, and each id is checked against the events Claude was given; one it was not given is dropped |
 | Codelab bonus | [the contract codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/), [the secure-image codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/secure-image/) | a secure QNX 8.0 image from a policy you can check, with [a recorded live run](https://youtu.be/OHoixOUmPH8). Submitted to the QNX codelabs repository as [pull request #74](https://github.com/qnx/codelabs/pull/74), which the organizers confirmed is what enters it for the Best Codelab prize |
 | QNX-specific bonus | [demo/cockpit/secpol/evidence](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/cockpit/secpol/evidence) | `mkqnximage --secpol=secure` on x86_64 and aarch64: serial logs, the compiled policy matching `/proc/boot/secpol.bin`, the kernel saying `Operation not permitted` |
@@ -391,12 +404,34 @@ with its server killed. Blueprint names the stopped server and the client
 left REPLY-blocked on it, and the run found four weak spots in Blueprint
 itself, now fixed. See [demo/external/qpp/README.md](demo/external/qpp/README.md).
 
+On aarch64 in secure mode, `blueprint secpol` wrote three channel rules from
+that contract, one per edge, and the compiled policy matched
+`/proc/boot/secpol.bin` by md5. The healthy system ran under it: 23 values
+published and received, and `blueprint check` passes. The line in our start
+script that writes to `/dev/signal` from the shell was refused, as was every
+manual `echo`, `cat` and `ls` there. Limits: one privilege had to be added by
+hand for the policy compiler, and root can still start a program under a
+contract type with `on -T`. See [demo/external/qpp/secpol](demo/external/qpp/secpol).
+
 `demo/external/socketcan` is BlackBerry's
 [SocketCAN for io-sock](https://github.com/qnx/socketcan) on a virtual CAN
 bus, with the CAN stack stopped and killed under its clients. Its blocking
 reads made Blueprint fail a healthy system; that and three more weak spots
 are fixed. The prebuilt module needed a small shim of ours to load, see
 [demo/external/socketcan/README.md](demo/external/socketcan/README.md).
+
+Eleven healthy traces that five other public QNX projects recorded (602,275
+events, x86_64), listed with commits and SHA-256 in
+[docs/FOREIGN_TRACES.md](docs/FOREIGN_TRACES.md): with a contract that allows
+every path the trace shows, the checks that need no design (wait cycles,
+stuck replies, trace loss) raised no false alarm on any of them. A contract
+that `init` drafted from each trace then failed five of them, and the cause
+was ours: `init` left out messages between two copies of one program, which
+`check` flags. That is fixed, and each draft now passes its own trace.
+Drafted from one run and checked against another run of the same system, 4
+of 6 pairs pass; the other two show a QNX service path, pipe to the process
+manager, that appears in only one of the runs.
+`python tools/check_foreign_traces.py` repeats all of it.
 
 ## Against a plain liveness check
 
