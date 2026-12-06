@@ -46,7 +46,7 @@ that design and tells you exactly where the two disagree.
 **See it without installing anything:** the reports for every recorded
 scenario and the codelab are at
 [dmitriytopka.github.io/qnx-blueprint](https://dmitriytopka.github.io/qnx-blueprint/).
-A 2:52 video of all of it: [youtu.be/rqJFxPH5Bjs](https://youtu.be/rqJFxPH5Bjs).
+A 2:52 video of all of it: [youtu.be/f0NuSMuuDSo](https://youtu.be/f0NuSMuuDSo).
 Public since 3 November 2026 and submitted on 4 November; the codelab has been
 open in the QNX codelabs repository as
 [pull request #74](https://github.com/qnx/codelabs/pull/74) since 13 November.
