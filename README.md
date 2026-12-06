@@ -529,9 +529,11 @@ policy had no rules. The commit history shows the work as it happened.
   explains and suggests; the checks alone decide pass or fail, and any event
   id it cites that the trace does not have is removed. Without an API key
   every check still runs.
-- **The videos.** The narration is an AI clone of the author's own voice, and
-  the typing in the terminal recordings is replayed; the commands and their
-  output are real runs on QNX 8.0 in QEMU.
+- **The videos.** The main video is narrated in the author's own voice; only
+  retakes and long pauses were cut. The recorded codelab run is narrated by an
+  AI clone of the author's voice. In both, the typing in the terminal
+  recordings is replayed; the commands and their output are real runs on
+  QNX 8.0 in QEMU.
 - **The codelab checks.** Its four test runs from an empty folder were made by
   AI agents, not people, and are reported as such in
   [OUTSIDER_RUN.md](docs/codelab/secure-image/OUTSIDER_RUN.md).
