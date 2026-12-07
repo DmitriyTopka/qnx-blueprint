@@ -27,7 +27,7 @@ adds one rule: if `qpp` fails, `sample-signal-consumer` must keep working.
 ```
 blueprint check demo/external/qpp/traces/hang.kev.gz -c demo/external/qpp/blueprint.yaml
 FAIL  [stuck-reply] qpp took a message from sample-signal-publisher and never replied
-      sample-signal-publisher thread 1 has been REPLY-blocked on qpp for 3216 ms (budget 50.0 ms).
+      sample-signal-publisher thread 1 has been REPLY-blocked on qpp for ... ms (budget 50.0 ms).
       Server thread 5 was STOPPED at 2786 ms into the trace (a signal such as SIGSTOP, or a
       debugger) and stayed stopped, so it cannot reply until it is continued.
 ```

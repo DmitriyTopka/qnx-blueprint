@@ -39,7 +39,7 @@ The first run made Blueprint fail a healthy system:
 
 ```
 FAIL  [reply-budget] io-sock answers can-read too slowly
-      2 of 6 replies from io-sock to can-read took longer than 2000 ms.
+      2 of 6 replies from io-sock to can-read went over the budget.
       where: the worst one: server blocked (CONDVAR) almost all of it, ...
 FAIL  [stuck-reply] io-sock took a message from can-read and never replied
       ... The server is not blocked on anyone, so it is stuck in its own code.
@@ -57,7 +57,7 @@ client waiting for input, not a slow or stuck server. The fixes, pinned by
 
    ```
    blueprint check traces/stall_quiet.kev.gz -c cycle.yaml
-   FAIL  [cycle-overrun] can-read -> io-sock cycle stopped: no answer for the last 5226 ms against 1000 ms
+   FAIL  [cycle-overrun] can-read -> io-sock cycle stopped: no answer for the last ... ms against 1000 ms
    ```
 
    A stopped server still fails: a read held by a stopped io-sock is reported.
