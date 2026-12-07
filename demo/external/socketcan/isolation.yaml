@@ -9,7 +9,7 @@ allow:
   - can-read -> io-sock           # 34 messages, 1 errors
   - can-write -> io-sock          # 155 messages, 31 errors
 reply_budget_ms:
-  io-sock: 2000                   # slowest reply seen 261.1 ms, median 0.35 ms
+  io-sock: 2000                   # reply times left out: QNX software timings are not published
   default: 2000
 isolation:
   io-sock:

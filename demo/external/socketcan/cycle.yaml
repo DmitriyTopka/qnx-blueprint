@@ -11,7 +11,7 @@ allow:
 cycle_ms:                         # a frame must reach can-read at least every second
   can-read -> io-sock: 1000
 reply_budget_ms:
-  io-sock: 2000                   # slowest reply seen 261.1 ms, median 0.35 ms
+  io-sock: 2000                   # reply times left out: QNX software timings are not published
   default: 2000
 # isolation:                     # which process must keep working when another fails
 #   io-sock:

@@ -9,7 +9,7 @@ allow:
   - sample-signal-consumer -> qpp  # 29 messages
   - sample-signal-publisher -> qpp  # 26 messages, 1 errors
 reply_budget_ms:
-  qpp: 50                         # slowest reply seen 5.3 ms, median 0.14 ms
+  qpp: 50                         # reply times left out: QNX software timings are not published
   default: 50
 # isolation:                     # which process must keep working when another fails
 #   qpp:

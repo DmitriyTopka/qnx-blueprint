@@ -221,7 +221,7 @@ same answers):</p>
 <h2>On a system we didn't write</h2>
 <p>A QNX image with only QNX's own services running: <code>blueprint init --all</code> maps eight message paths
 between the shell, procnto, devb-eide, io-sock, pipe and io-usb-otg, and the check passes
-(<a href='reports/stock.html'>report</a>{'' if stock_ok else ', not built'}).</p>
+({'<code>blueprint check demo/stock/stock.kev -c demo/stock/blueprint.yaml</code>' if stock_ok else 'not checked in this build'}; the HTML report is left off this site because it lists reply times of QNX's own services, which we do not publish).</p>
 <h2>Is the parser right?</h2>
 <p>Every trace in the repository was also printed with QNX's own <code>traceprinter</code> and compared event by event:
 1,071,509 events in 25 traces, on x86_64 and aarch64, with and without wide mode and in secure mode. None missing, extra or different.
@@ -241,7 +241,7 @@ def main(out: str) -> int:
     subprocess.run([py, "-m", "blueprint", "demo", "--out", reports], cwd=ROOT, check=True,
                    stdout=subprocess.DEVNULL)
     stock = subprocess.run([py, "-m", "blueprint", "check", "demo/stock/stock.kev", "-c", "demo/stock/blueprint.yaml",
-                            "--html", os.path.join(reports, "stock.html")], cwd=ROOT, stdout=subprocess.DEVNULL)
+                            ], cwd=ROOT, stdout=subprocess.DEVNULL)
     with open(os.path.join(ROOT, "demo", "cockpit", "scenarios.yaml"), encoding="utf-8") as f:
         scenarios = yaml.safe_load(f)["scenarios"]
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:

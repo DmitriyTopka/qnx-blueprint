@@ -8,7 +8,7 @@ allow:
   - sample-message-publisher -> qpp  # 9 messages
   - sample-message-subscriber -> qpp  # 22 messages, 1 errors
 reply_budget_ms:
-  qpp: 20                         # slowest reply seen 3.1 ms, median 0.34 ms
+  qpp: 20                         # reply times left out: QNX software timings are not published
   default: 20
 # isolation:                     # which process must keep working when another fails
 #   qpp:

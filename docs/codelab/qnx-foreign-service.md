@@ -99,9 +99,13 @@ allow:
   - sample-signal-consumer -> qpp  # 29 messages
   - sample-signal-publisher -> qpp  # 26 messages, 1 errors
 reply_budget_ms:
-  qpp: 50                         # slowest reply seen 5.3 ms, median 0.14 ms
+  qpp: 50                         # reply times left out: QNX software timings are not published
   default: 50
 ```
+
+On your screen the comment after `qpp: 50` shows the slowest and the median
+reply `init` saw. We leave those numbers out here: QNX software timings are
+not published.
 
 Read it as a design review. Three message paths, all into `qpp`; nobody
 calls anybody else. `sh` is on the "left out" line: the shell that started

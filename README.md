@@ -8,11 +8,11 @@ the kernel enforces.
 
 Why it matters: in 2025 more than a million cars were recalled because the
 rear camera picture could freeze on the centre screen while the driver was
-backing up (NHTSA campaign 25V-315). The camera was fine; the software between
-the camera and the screen was not. The carmaker pays to fix every one of those
-cars, and a slow fix costs more: in November 2024 the same carmaker agreed to a
-penalty of up to $165 million for moving too slowly on an earlier rear-camera
-recall ([NHTSA consent order](https://www.nhtsa.gov/sites/nhtsa.gov/files/2024-11/ford-consent-order-web.pdf)).
+backing up (NHTSA campaign 25V-315). The camera was fine; the fix was a
+software update. The recall does not say what went wrong inside the unit, so
+we do not claim Blueprint would have caught that one. A screen that waits for
+ever on a program that stopped answering is the kind of fault it catches
+before an image is built.
 
 A QNX system is a set of processes that talk through synchronous messages. The
 design usually lives in someone's head or on a whiteboard: display asks nav,
@@ -26,16 +26,28 @@ YAML, the contract.
 - **After release** the same file becomes the channel rules of a QNX security
   policy. Booted in secure mode, the kernel refuses a connection the contract
   does not allow: `cockpit: cannot open cockpit-gps: Operation not permitted`.
+- **Against a learned policy** it checks what QNX's `secpolgenerate` wrote
+  down. In our demo a backdoor worked during learning, so the learner put it
+  into the policy; `blueprint secpol --check` fails that policy against the
+  contract and names the line
+  ([codelab, "Check what it learned against the design"](docs/codelab/qnx-secure-image.md)).
+
+Other trace tools check a trace against general rules: priority inversion, a
+deadline, a blocked thread. Blueprint checks it against this system's own
+design, and holds the security policy to the same design.
 
 **On code we did not write.** BlackBerry's open-source
 [QNX POSIX Publish Subscribe](https://github.com/qnx/qnx-posix-publish-subscribe)
 got its contract from `blueprint init` on a healthy trace. When the qpp server
 is stopped, no client reconnects and the consumer waits with no error;
-Blueprint names the stopped server. Then the same contract became the policy
-of a secure aarch64 image: qpp, its publisher and its consumers ran with no
-refusals, and the shell, which the contract never lists, got
-`Operation not permitted` on all 99 attempts
-([evidence](demo/external/qpp/secpol/evidence)).
+Blueprint names the stopped server. Then the contract wrote the channel rules
+into qpp for a secure aarch64 image. The rest of that policy was learned by
+`secpolgenerate`; our merge script dropped the learned shell route into qpp and
+two rules were added by hand, each with a comment. qpp, its publisher and its
+consumers ran with no refusals, and the shell, which the contract never lists,
+got `Operation not permitted` on all 99 attempts
+([evidence](demo/external/qpp/secpol/evidence),
+[codelab](docs/codelab/qnx-foreign-service.md)).
 
 Blueprint starts from a written design of your system: who talks to whom,
 and how fast each reply must come back. It checks every kernel trace against
@@ -61,12 +73,12 @@ Links point at release v0.3.2, so the lines stay where they are.
 
 | Criterion | Where to look | What it shows |
 |---|---|---|
-| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; 137 tests |
+| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; 137 tests at v0.3.2, 138 on main |
 | Design | `blueprint demo`, [the reports](https://dmitriytopka.github.io/qnx-blueprint/), [`action.yml`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/action.yml) | one command with no target: after a clean `pip install` it writes 15 HTML reports in 3.6 s on an M2 Mac; JUnit XML and a GitHub Action for CI |
-| Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/socketcan) | two BlackBerry open-source projects we did not write, the qpp service unchanged and the SocketCAN driver through a small shim of ours: a stopped server found, and eight weak spots in Blueprint fixed on their traces; on the main branch, the same BlackBerry service runs under the policy its contract wrote, with the shell refused ([qpp/secpol](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp/secpol)) |
+| Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/external/socketcan) | who uses it: a cockpit team whose screen must keep `cycle_ms` while a process behind it hangs, which only a real-time kernel can promise, and a team turning on secure mode that cannot check a learned policy of hundreds of lines by hand. A broken design fails the build before an image is flashed. Tried on BlackBerry's qpp, unchanged (a stopped server found; on main it runs under a policy whose qpp rules come from its contract, [qpp/secpol](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp/secpol)), and on the SocketCAN driver through a small shim of ours |
 | Innovation & AI Creativity | [`explain.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/explain.py), [`review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/review.py), [`mcp_server.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/mcp_server.py) | Claude explains and reviews but never judges: the 14 explanations and one review on record cite 140 trace events, and each id is checked against the events Claude was given; one it was not given is dropped |
 | Codelab bonus | [the contract codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/), [the secure-image codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/secure-image/), [the QPP codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/foreign-service/) | a secure QNX 8.0 image from a policy you can check, with [a recorded live run](https://youtu.be/OHoixOUmPH8). Submitted to the QNX codelabs repository as [pull request #74](https://github.com/qnx/codelabs/pull/74), which the organizers confirmed is what enters it for the Best Codelab prize |
-| QNX-specific bonus | [demo/cockpit/secpol/evidence](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/cockpit/secpol/evidence) | `mkqnximage --secpol=secure` on x86_64 and aarch64: serial logs, the compiled policy matching `/proc/boot/secpol.bin`, the kernel saying `Operation not permitted` |
+| QNX-specific bonus | [demo/cockpit/secpol/evidence](https://github.com/DmitriyTopka/qnx-blueprint/tree/v0.3.2/demo/cockpit/secpol/evidence) | native message passing (every check is built from `MsgSend`/`MsgReply` in the kernel trace), resource managers (qpp, io-sock, our cockpit), real-time deadlines (`cycle_ms`, `reply_budget_ms`, priority), and security policies: `mkqnximage --secpol=secure` on x86_64 and aarch64, the compiled policy matching `/proc/boot/secpol.bin`, the kernel saying `Operation not permitted`, and a learned policy checked against the design |
 
 ## Try it in one minute
 

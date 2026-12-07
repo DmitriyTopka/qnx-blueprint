@@ -14,10 +14,10 @@ allow:
   - sh -> pipe                    # 28 messages
   - sh -> procnto-smp-instr       # 152 messages, 21 errors
 reply_budget_ms:
-  devb-eide: 100                  # slowest reply seen 18.4 ms, median 0.19 ms
-  io-usb-otg: 50                  # slowest reply seen 8.5 ms, median 1.03 ms
-  pipe: 10                        # slowest reply seen 1.7 ms, median 0.05 ms
-  procnto-smp-instr: 50           # slowest reply seen 8.8 ms, median 0.06 ms
+  devb-eide: 100                  # reply times left out: QNX software timings are not published
+  io-usb-otg: 50                  # reply times left out: QNX software timings are not published
+  pipe: 10                        # reply times left out: QNX software timings are not published
+  procnto-smp-instr: 50           # reply times left out: QNX software timings are not published
   default: 100
 # isolation:                     # which process must keep working when another fails
 #   procnto-smp-instr:

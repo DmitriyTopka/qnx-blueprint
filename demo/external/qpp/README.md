@@ -36,8 +36,9 @@ FAIL  [stuck-reply] qpp took a message from sample-signal-publisher and never re
 
 Read under emulation, so the times are inflated; the shape is not.
 
-- Healthy replies from `qpp` take a median of 0.13 to 0.15 ms and at most
-  5.3 ms for each of the three clients. The draft contract passes.
+- Healthy replies from `qpp` stay well inside the 50 ms budget for each of
+  the three clients (QNX software timings are not published, see the main
+  README). The draft contract passes.
 - When `qpp` is stopped, only the publisher blocks on it: its next write is
   received by a `qpp` thread that is then stopped, and the publisher stays
   REPLY-blocked until the end of the trace. The consumer and `echo-actuator`

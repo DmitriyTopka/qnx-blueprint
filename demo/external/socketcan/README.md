@@ -39,8 +39,8 @@ The first run made Blueprint fail a healthy system:
 
 ```
 FAIL  [reply-budget] io-sock answers can-read too slowly
-      2 of 6 replies from io-sock to can-read took longer than 2000 ms; worst 2603.1 ms.
-      where: worst 2603.1 ms: server blocked (CONDVAR) 2602.8 ms, ...
+      2 of 6 replies from io-sock to can-read took longer than 2000 ms.
+      where: the worst one: server blocked (CONDVAR) almost all of it, ...
 FAIL  [stuck-reply] io-sock took a message from can-read and never replied
       ... The server is not blocked on anyone, so it is stuck in its own code.
 ```
@@ -66,7 +66,7 @@ client waiting for input, not a slow or stuck server. The fixes, pinned by
 2. With io-sock stopped, the finding named a STOPPED thread that held another
    client's message. It now says the process is stopped and names thread 27,
    which holds can-read's read, in CONDVAR.
-3. A death was timed at the end of the kernel's teardown, 79 ms after the
+3. A death was timed at the end of the kernel's teardown, well after the
    first io-sock thread was gone, and `can-read` had already failed with ESRCH
    and exited. Blueprint now times a death from the server's first thread
    death after its last reply. `death` says io-sock "took can-read down with
