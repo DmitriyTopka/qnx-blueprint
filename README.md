@@ -78,7 +78,7 @@ Code links point at release v0.3.2, so the lines stay where they are. The extern
 
 | Criterion | Where to look | What it shows |
 |---|---|---|
-| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; on 11 healthy traces from 5 other public QNX projects the checks raised no false alarm ([list](docs/FOREIGN_TRACES.md)); 137 tests at v0.3.2, 142 on main |
+| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; on 39 healthy traces from 11 other public QNX projects (1,979,736 events, four of them on a Raspberry Pi 5) the checks raise no false alarm ([list](docs/FOREIGN_TRACES.md)); 137 tests at v0.3.2, 142 on main |
 | Design | `blueprint demo`, [the reports](https://dmitriytopka.github.io/qnx-blueprint/), [`action.yml`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/action.yml) | one command with no target: after a clean `pip install` it writes 15 HTML reports in 3.6 s on an M2 Mac; JUnit XML and a GitHub Action for CI: [a passing run](https://github.com/DmitriyTopka/qnx-blueprint/actions/runs/47806079233/job/146584236392) and [a run where it fails the deadlock trace](https://github.com/DmitriyTopka/qnx-blueprint/actions/runs/47806079233/job/146584236395) |
 | Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/socketcan) | who uses it: a cockpit team whose screen must keep `cycle_ms` while a process behind it hangs, which only a real-time kernel can promise, and a team turning on secure mode that cannot check a learned policy of hundreds of lines by hand. A broken design fails the build before an image is flashed. Tried on BlackBerry's qpp, unchanged (a stopped server found; on main it runs under a policy whose qpp rules come from its contract, [qpp/secpol](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp/secpol)), and on the SocketCAN driver through a small shim of ours |
 | Innovation & AI Creativity | [`explain.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/explain.py), [`review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/review.py), [`mcp_server.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/mcp_server.py) | Claude explains and reviews but never judges: the 14 explanations and one review on record cite 140 trace events, and each id is checked against the events Claude was given; an id it was not given would be dropped, as a test pins ([`tests/test_review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/main/tests/test_review.py)) |
@@ -442,14 +442,16 @@ reads made Blueprint fail a healthy system; that and three more weak spots
 are fixed. The prebuilt module needed a small shim of ours to load, see
 [demo/external/socketcan/README.md](demo/external/socketcan/README.md).
 
-Eleven healthy traces that five other public QNX projects recorded (602,275
-events, x86_64), listed with commits and SHA-256 in
-[docs/FOREIGN_TRACES.md](docs/FOREIGN_TRACES.md): with a contract that allows
-every path the trace shows, the checks that need no design (wait cycles,
-stuck replies, trace loss) raised no false alarm on any of them. A contract
-that `init` drafted from each trace then failed five of them, and the cause
-was ours: `init` left out messages between two copies of one program, which
-`check` flags. That is fixed, and each draft now passes its own trace.
+39 healthy traces that 11 other public QNX projects recorded (1,979,736
+events, 35 on x86_64 and four on a Raspberry Pi 5), listed with commits and
+SHA-256 in [docs/FOREIGN_TRACES.md](docs/FOREIGN_TRACES.md): with a contract
+that allows every path the trace shows, the checks that need no design (wait
+cycles, stuck replies, trace loss) raise no false alarm on any of them, and a
+contract that `init` drafts from each trace passes that trace. Getting there
+took three fixes, all found on these traces and all ours: `init` left out
+messages between two copies of one program, left their replies out of the
+budget, and a shell waiting for its child (`waitpid()`) was called a stuck
+reply. `python tools/check_foreign_traces.py` repeats it.
 Drafted from one run and checked against another run of the same system, 4
 of 6 pairs pass; the other two show a QNX service path, pipe to the process
 manager, that appears in only one of the runs.

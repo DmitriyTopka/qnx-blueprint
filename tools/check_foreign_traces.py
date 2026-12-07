@@ -1,4 +1,4 @@
-"""Run Blueprint on healthy QNX traces that five other public projects recorded.
+"""Run Blueprint on healthy QNX traces that other public projects recorded.
 
 The traces are not kept here: they are fetched from each project at a pinned
 commit and checked against their SHA-256 before use. Nothing fetched is run.
@@ -35,12 +35,41 @@ TRACES = [
     ("Marc-Dvci/rmw_qnx", "ef782629137fc2d2c0ab6d734c8e96555c03747d", "results/trace-ros2-20261107-063419/rmw_qnx.kev", "ef4bfe387fbd59872b22d5ae25068251d79cce08313f32befcd987e387848d81"),
     ("Marc-Dvci/rmw_qnx", "ef782629137fc2d2c0ab6d734c8e96555c03747d", "results/trace-ros2-20261107-080641/rmw_qnx.kev", "8ac1c664bfd5b5c78019eed91e7f88cc2a5e8c3baa54aa40ee98b5e6326a60fc"),
     ("mevlanayalcin/qtraceguard-qnx8", "1b54adbbf523754937b02d4f025a3fac6d55c96a", "samples/qnx8_live/qnx8_healthy.kev", "d0bfa60a4c43bb5f1de2349ac8281b8528da318e4c30e9c63ba757c67ba44d01"),
+    # added 07.12.2026: 28 more healthy traces, found by searching public GitHub
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run1/prio_inherit.kev.gz", "786d10f89758cb311c61f7c8efbabbfdb13c9faa4676a82845670e3577836841"),
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run3/prio_inherit_rx.kev.gz", "0b7344a1e0ec26c0580e2fa46423f52c9c0b62a491e29860002d54958d0c1d0e"),
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run4/mutex_chain_hog.kev.gz", "f413aa319f02f1f9f97e4e7442727c1ca82fea83827316880ab6b1c8aa787907"),
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run6/pool_inherit.kev.gz", "0a9f300f5eb290281e0443c819c810570f1bfcb51d26e2a28163bac49ea37507"),
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run1/ipc_fast.kev.gz", "cccb459fe9cd28b22ee284a30eafd6b2ec5a07e2bd8b428cc0d812176fbe8ced"),
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run1/ipc_wide.kev.gz", "1d9f92279b7672abb4f6daddcc54989b7e594897bf4a60bdd3aff73c78328128"),
+    ("NikhilGogu/qnx-trace-studio", "febd1b862b0a01e0386163e67873d083747599c6", "tests/data/run3/rm_small.kev.gz", "081bcddcc292a4de7615416de476b81149879c75b3a4d030f52c1e860f288207"),
+    ("aldyferdiansyah3-lang/ipc-lens", "fdc92e8c74d68f4c0fea9bdc692e78bd0905646f", "traces/bench/healthy.kev", "fc1ead5598724f55165a6e0d425b4f17ff8f67ea65980a9b44c56330220f096c"),
+    ("aldyferdiansyah3-lang/ipc-lens", "fdc92e8c74d68f4c0fea9bdc692e78bd0905646f", "traces/bench/inversion-inherit.kev", "1052d5acc8d90b541d07e3fffed3512d95b2760a88e538fff06f49b8b7a192ee"),
+    ("aldyferdiansyah3-lang/ipc-lens", "fdc92e8c74d68f4c0fea9bdc692e78bd0905646f", "traces/first.kev", "a3fd9d4f8f3c9fc42cbac17eb731f4d849f1477fa2b55f3b557d0bba3bdd4c58"),
+    ("alexisquirogaconsultor-droid/qnx-trace-copilot", "2ba684dd24dc5b25626321284b87e33010db6d32", "testdata/real/runs/ipc_deadlock/after/after.kev", "b7f878630fce641c89e06e8eeedccff463e7cad2efefd51eab163d62695ed09d"),
+    ("alexisquirogaconsultor-droid/qnx-trace-copilot", "2ba684dd24dc5b25626321284b87e33010db6d32", "testdata/real/runs/ipc_prio_inversion/after/after.kev", "33e97b6d6fd855a6116da42156e6e4e8ad07538b3c68b57b1de7c644f88ab9de"),
+    ("alexisquirogaconsultor-droid/qnx-trace-copilot", "2ba684dd24dc5b25626321284b87e33010db6d32", "testdata/real/runs/missed_deadline/after/after.kev", "1e085801ef71366926496f012a8c7c694fbf31a0915e07de64ed91ae86724736"),
+    ("alexisquirogaconsultor-droid/qnx-trace-copilot", "2ba684dd24dc5b25626321284b87e33010db6d32", "testdata/real/runs/priority_inversion/after/after.kev", "ef4b65fe9cd77398a9c46b87cf72ee5f9a807186de37f765045d00354d6e1c79"),
+    ("alexisquirogaconsultor-droid/qnx-trace-copilot", "2ba684dd24dc5b25626321284b87e33010db6d32", "testdata/real/runs/pulse_drop/after/after.kev", "06e081fd8f03241659c28f896fbb2e0d890f1f4cef73acb1b088cc5dbaf43f97"),
+    ("alexisquirogaconsultor-droid/qnx-trace-copilot", "2ba684dd24dc5b25626321284b87e33010db6d32", "testdata/real/runs/slow_resmgr/after/after.kev", "d7e4edfc832cdb8f3bb688f93f80e75750c3c15aa0573fbcc114ee043939299d"),
+    ("ml13c/resiliencelab", "3cf3eac24decf3e09655b29c4c0de47fadbd4fc2", "traces/2026-11-10-killcheck/probe.kev", "5c4ccdda599471513bcd5f18496969b697e12d79bdf3e878714f86dbf245ebd0"),
+    ("ml13c/resiliencelab", "3cf3eac24decf3e09655b29c4c0de47fadbd4fc2", "traces/2026-11-14-demo-precise/baseline.kev.gz", "4ea6e6d69cebdad0d1b0367e195f26e5225d075deec8adfca5838a7cc028b0c1"),
+    ("ml13c/resiliencelab", "3cf3eac24decf3e09655b29c4c0de47fadbd4fc2", "traces/2026-11-14-demo-precise/fixed.kev.gz", "d4349fe6d4eeefb98322001fa9b0c5337601f13e46549ed3360920cae6059096"),
+    ("ml13c/resiliencelab", "3cf3eac24decf3e09655b29c4c0de47fadbd4fc2", "traces/2026-11-14-demo-precise/fixed_direct.kev.gz", "e2c197612553df46e8413d8cf66a1e3457fcc813c8cc12d24891edbba30b5fd5"),
+    ("Adedayoke/kevlint", "edefe1a5383ddc743132c99b929db11ffdbc4ffd", "fixtures/demo_normal.kev", "b30534b8d9fb5b192da6a158878a65e79689e58527a173990f13b3f45bdfaf4f"),
+    ("Adedayoke/kevlint", "edefe1a5383ddc743132c99b929db11ffdbc4ffd", "fixtures/demo_fixed.kev", "44f57b380e3de22a5b5c6bdecb92d42c39191024432c9e83f23f8ab05b2e7e8e"),
+    ("Adedayoke/kevlint", "edefe1a5383ddc743132c99b929db11ffdbc4ffd", "fixtures/demo_markers_fixed.kev", "1f901a84c7ff92bed4f4d02b883d64c7fa0e8e8388925fd9ea2c2b0862604130"),
+    ("Adedayoke/kevlint", "edefe1a5383ddc743132c99b929db11ffdbc4ffd", "fixtures/system_idle.kev", "906c11f6d7b5513268effe8bd98895e70666d3bc2da820de10210b13e6cd342d"),
+    ("Adedayoke/kevlint", "edefe1a5383ddc743132c99b929db11ffdbc4ffd", "fixtures/system_busy.kev", "8b18ddceaca4cdc506f6b05aa602912859e19c84b6632e77e03fc93013bfb262"),
+    ("Marc-Dvci/rmw_qnx", "ef782629137fc2d2c0ab6d734c8e96555c03747d", "results/trace-20261107-003244/msg.kev", "4f0a243c88cd8d751a39a3afab8a807c262c3c4f82e94d88bee7a2af45e2c855"),
+    ("hashry-tech/msgscope", "9250c923fe5994cbfa2267249377e4e12dc1cd44", "tests/fixtures/t9a.kev", "83782c18412f98f50b1d8d867ebbdf8f3fd3f0d1e97c69796f8fc908c3849a55"),
+    ("hashry-tech/msgscope", "9250c923fe5994cbfa2267249377e4e12dc1cd44", "tests/fixtures/t9d.kev", "2f36048cf9d9d9f8ec1aa6f699db0743d607b968d91a914f7b2ad4c467926c4f"),
 ]
 RMW = [7, 8, 9]   # three runs of the same system, by index in TRACES
 
 
 def fetch(cache, repo, commit, path, sha):
-    local = os.path.join(cache, sha[:16] + ".kev")
+    local = os.path.join(cache, sha[:16] + (".kev.gz" if path.endswith(".gz") else ".kev"))
     if not os.path.exists(local):
         url = f"https://raw.githubusercontent.com/{repo}/{commit}/{path}"
         with urllib.request.urlopen(url, timeout=60) as r, open(local + ".part", "wb") as f:
