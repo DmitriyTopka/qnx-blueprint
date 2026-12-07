@@ -620,12 +620,12 @@ def walk(ctx: Context, key: Tuple[int, int], t0: int, t1: int, role: str,
 
 
 def _own_ms(ctx: Context, name: Optional[str], cycles: int) -> Optional[float]:
-    """CPU time of a process, or None for one outside the contract.
+    """CPU time of a process, or None for one that is not ours.
 
-    Processes the contract does not list are usually the platform's own
+    Processes the contract does not list (under `processes` or `also_ours`) are usually the platform's own
     services; their timing is not ours to report (QNX licence 4.6(i)), so the
     report names them and their priority, and leaves the time out."""
-    if name is None or name not in ctx.contract.processes:
+    if not ctx.contract.is_ours(name):
         return None
     return round(ctx.ms(cycles), 3)
 
@@ -860,7 +860,7 @@ def check_priority_inversion(ctx: Context) -> List[Finding]:
         channel = ctx.model.channels.get((tx.server_pid, tx.chid)) if tx.chid is not None else None
         fixed = bool(channel and channel.flags & ipc.CHF_FIXED_PRIORITY)
         culprits = sorted(e["culprits"].items(), key=lambda kv: -kv[1])
-        who = ", ".join(f"{name} (priority {pm})" + (f" {ctx.ms(c):.1f} ms" if name in ctx.contract.processes else "")
+        who = ", ".join(f"{name} (priority {pm})" + (f" {ctx.ms(c):.1f} ms" if ctx.contract.is_ours(name) else "")
                         for (name, pm), c in culprits[:3])
         why = (f"its channel was created with _NTO_CHF_FIXED_PRIORITY, so {server} keeps priority "
                f"{e['ps']} instead of taking {client}'s {e['pc']}" if fixed else
@@ -876,7 +876,7 @@ def check_priority_inversion(ctx: Context) -> List[Finding]:
             {"messages": e["count"], "worst_ms": round(worst, 1), "total_ms": round(ctx.ms(e["lost"]), 1),
              "client_priority": e["pc"], "server_priority": e["ps"], "fixed_priority_channel": fixed,
              "culprits": [{"process": n, "priority": pm,
-                           "ms": round(ctx.ms(c), 1) if n in ctx.contract.processes else None}
+                           "ms": round(ctx.ms(c), 1) if ctx.contract.is_ours(n) else None}
                           for (n, pm), c in culprits]},
         ))
     return out

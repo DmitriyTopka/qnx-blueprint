@@ -11,6 +11,7 @@ from blueprint import checks, contract, kev, snapshot
 
 HERE = os.path.dirname(__file__)
 CONTRACT = contract.load(os.path.join(HERE, "..", "demo", "cockpit", "blueprint.yaml"))
+CONTRACT.also_ours = ["media"]          # as demo/cockpit/scenarios.yaml sets it
 
 
 def run(scenario):
@@ -103,6 +104,12 @@ class ContractValidation(unittest.TestCase):
         with self.assertRaises(contract.ContractError):
             contract.parse({"processes": ["a"], "alow": []})
 
+    def test_also_ours_gets_a_time_others_do_not(self):
+        con = contract.parse({"processes": ["a"], "allow": [], "also_ours": ["load"]})
+        self.assertEqual([con.is_ours(n) for n in ("a", "load", "io-sock")], [True, True, False])
+        with self.assertRaises(contract.ContractError):
+            contract.parse({"processes": ["a"], "also_ours": "load"})
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -121,6 +128,9 @@ class PriorityInversion(unittest.TestCase):
         self.assertEqual((f.data["client_priority"], f.data["server_priority"]), (30, 10))
         self.assertEqual(f.data["culprits"][0]["process"], "media")
         self.assertEqual(f.data["culprits"][0]["priority"], 20)
+        self.assertIsNotNone(f.data["culprits"][0]["ms"])            # media is ours (scenarios.yaml)
+        others = [c for c in f.data["culprits"] if not CONTRACT.is_ours(c["process"])]
+        self.assertTrue(others and all(c["ms"] is None for c in others))   # platform services: no time
         self.assertGreater(f.data["worst_ms"], CONTRACT.priority_inversion_ms)
 
     def test_inheriting_channel_passes_under_the_same_load(self):

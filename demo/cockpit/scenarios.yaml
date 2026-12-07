@@ -2,6 +2,9 @@
 # `blueprint demo` replays them without a QNX target, SDP or API key.
 contract: blueprint.yaml
 source: cockpit.c
+# media is the background load these runs add: ours, but not part of the design,
+# so the reports show its CPU time while it stays outside the checks.
+also_ours: [media]
 scenarios:
   - name: ok
     story: The system as designed.

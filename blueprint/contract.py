@@ -21,7 +21,10 @@ A contract is a small YAML file, for example:
       display -> nav: 100       # display gets an answer from nav at least every 100 ms
 
 Only the processes listed under `processes` are checked; messages to system
-servers (procnto, pipe, devb-*) are outside the contract.
+servers (procnto, pipe, devb-*) are outside the contract. Reports give CPU time
+only for processes of your own: those under `processes` and those under
+`also_ours` (for example a background load the design does not cover). Others
+are usually the platform's services; reports name them without a time.
 """
 
 from __future__ import annotations
@@ -34,7 +37,7 @@ import yaml
 
 ARROW = re.compile(r"[ \t]*([\w.-]+)[ \t]*->[ \t]*([\w.-]+)[ \t]*")
 TOP_KEYS = {"system", "processes", "allow", "reply_budget_ms", "isolation", "priority_inversion_ms",
-            "cycle_ms"}
+            "cycle_ms", "also_ours"}
 ISOLATION_KEYS = {"must_survive", "min_progress"}
 
 
@@ -59,6 +62,11 @@ class Contract:
     source: str = ""
     priority_inversion_ms: Optional[float] = None   # None: check is off
     cycle_ms: Dict[Tuple[str, str], float] = field(default_factory=dict)
+    also_ours: List[str] = field(default_factory=list)   # own processes outside the design
+
+    def is_ours(self, name: Optional[str]) -> bool:
+        """True for a process whose CPU time a report may show."""
+        return name is not None and (name in self.processes or name in self.also_ours)
 
     def budget_for(self, server: str) -> float | None:
         if server in self.reply_budget_ms:
@@ -142,5 +150,8 @@ def parse(doc: dict) -> Contract:
             raise ContractError(f"cycle_ms.{item}: expected a number") from None
         if cycles[(client, server)] <= 0:
             raise ContractError(f"cycle_ms.{item}: must be positive")
+    also = doc.get("also_ours") or []
+    if not isinstance(also, list) or not all(isinstance(p, str) for p in also):
+        raise ContractError("also_ours: expected a list of process names")
     return Contract(str(doc.get("system", "")), list(processes), allow, budgets, isolation,
-                    priority_inversion_ms=inversion, cycle_ms=cycles)
+                    priority_inversion_ms=inversion, cycle_ms=cycles, also_ours=list(also))

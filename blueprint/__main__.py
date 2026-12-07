@@ -303,6 +303,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
         spec = yaml.safe_load(f)
     contract_path = os.path.join(base, spec["contract"])
     con = contract.load(contract_path)
+    con.also_ours += [p for p in spec.get("also_ours") or [] if p not in con.also_ours]
     with open(contract_path, encoding="utf-8") as f:
         contract_text = f.read()
     sources = {}
