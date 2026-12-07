@@ -96,8 +96,9 @@ blueprint demo
 ```
 
 The package is on [PyPI](https://pypi.org/project/qnx-blueprint/) and carries
-the recorded traces. Version 0.3.3 also carries the `init` fix that healthy
-traces from other projects turned up ([docs/FOREIGN_TRACES.md](docs/FOREIGN_TRACES.md)).
+the recorded traces. Version 0.3.4 carries the fixes that healthy traces
+from other projects turned up ([docs/FOREIGN_TRACES.md](docs/FOREIGN_TRACES.md))
+and leaves CPU time out of the report for processes the contract does not list.
 From a clone:
 
 ```
