@@ -188,7 +188,8 @@ def _breakdown(parts, worst_ms) -> str:
             continue
         extra = ""
         if p.get("by"):
-            extra = " &middot; " + ", ".join(f"{_e(b['thread'])} {b['ms']:.1f} ms" for b in p["by"])
+            extra = " &middot; " + ", ".join(f"{_e(b['thread'])}" + (f" {b['ms']:.1f} ms" if b["ms"] is not None else "")
+                                             for b in p["by"])
         if p.get("inside"):
             inner = p["inside"][0]
             extra += f" &middot; there: {_e(inner['what'])} {inner['ms']:.1f} ms"

@@ -540,6 +540,7 @@ def walk(ctx: Context, key: Tuple[int, int], t0: int, t1: int, role: str,
     parts: Dict[str, dict] = {}
     culprits: Dict[str, Dict[str, List[Tuple[int, int]]]] = {}
     inner_of: Dict[str, ipc.Transaction] = {}
+    owner: Dict[str, str] = {}           # culprit label -> process name
 
     def add(what: str, cycles: int, kind: str, event: Optional[int] = None) -> None:
         if cycles <= 0:
@@ -580,6 +581,7 @@ def walk(ctx: Context, key: Tuple[int, int], t0: int, t1: int, role: str,
                 lo, hi = max(s0, t), min(s1, t_next)
                 if hi > lo and (pid, tid) != key and prio > 0:     # priority 0: the idle thread
                     who.setdefault(f"{ctx.model.name(pid)} at priority {prio}", []).append((lo, hi))
+                    owner[f"{ctx.model.name(pid)} at priority {prio}"] = ctx.model.name(pid)
         elif t < t_recv:
             busy = [o for o in others if o.t_receive <= t_next and (o.t_reply or ctx.t_end) >= t]
             if busy:
@@ -608,13 +610,24 @@ def walk(ctx: Context, key: Tuple[int, int], t0: int, t1: int, role: str,
         who = {k: _union(v) for k, v in culprits.get(p["what"], {}).items()}
         if who:
             top = sorted(who, key=lambda k: -who[k])[:3]
-            p["by"] = [{"thread": k, "ms": round(ctx.ms(who[k]), 3)} for k in top]
+            p["by"] = [{"thread": k, "ms": _own_ms(ctx, owner.get(k), who[k])} for k in top]
         inner = inner_of.get(p["what"])
         # Look inside the nested call only when one call explains most of the wait.
         if inner is not None and depth > 0 and ctx.ms(inner.t_reply - inner.t_send) >= p["ms"] / 2:
             p["inside"] = breakdown(ctx, inner, depth - 1)
         out.append(p)
     return out
+
+
+def _own_ms(ctx: Context, name: Optional[str], cycles: int) -> Optional[float]:
+    """CPU time of a process, or None for one outside the contract.
+
+    Processes the contract does not list are usually the platform's own
+    services; their timing is not ours to report (QNX licence 4.6(i)), so the
+    report names them and their priority, and leaves the time out."""
+    if name is None or name not in ctx.contract.processes:
+        return None
+    return round(ctx.ms(cycles), 3)
 
 
 def _union(spans: List[Tuple[int, int]]) -> int:
@@ -638,7 +651,9 @@ def describe(parts: List[dict], limit: int = 3) -> str:
             continue
         text = f"{p['what']} {p['ms']:.1f} ms"
         if p.get("by"):
-            text += f" (mostly {p['by'][0]['thread']}, {p['by'][0]['ms']:.1f} ms)"
+            b = p["by"][0]
+            text += (f" (mostly {b['thread']}, {b['ms']:.1f} ms)" if b["ms"] is not None
+                     else f" (mostly {b['thread']})")
         if p.get("inside"):
             text += f" (there: {describe(p['inside'], 1)})"
         out.append(text)
@@ -845,7 +860,8 @@ def check_priority_inversion(ctx: Context) -> List[Finding]:
         channel = ctx.model.channels.get((tx.server_pid, tx.chid)) if tx.chid is not None else None
         fixed = bool(channel and channel.flags & ipc.CHF_FIXED_PRIORITY)
         culprits = sorted(e["culprits"].items(), key=lambda kv: -kv[1])
-        who = ", ".join(f"{name} (priority {pm}) {ctx.ms(c):.1f} ms" for (name, pm), c in culprits[:3])
+        who = ", ".join(f"{name} (priority {pm})" + (f" {ctx.ms(c):.1f} ms" if name in ctx.contract.processes else "")
+                        for (name, pm), c in culprits[:3])
         why = (f"its channel was created with _NTO_CHF_FIXED_PRIORITY, so {server} keeps priority "
                f"{e['ps']} instead of taking {client}'s {e['pc']}" if fixed else
                f"{server} ran at priority {e['ps']} although {client} waited at {e['pc']}")
@@ -859,7 +875,8 @@ def check_priority_inversion(ctx: Context) -> List[Finding]:
             [client, server], events,
             {"messages": e["count"], "worst_ms": round(worst, 1), "total_ms": round(ctx.ms(e["lost"]), 1),
              "client_priority": e["pc"], "server_priority": e["ps"], "fixed_priority_channel": fixed,
-             "culprits": [{"process": n, "priority": pm, "ms": round(ctx.ms(c), 1)}
+             "culprits": [{"process": n, "priority": pm,
+                           "ms": round(ctx.ms(c), 1) if n in ctx.contract.processes else None}
                           for (n, pm), c in culprits]},
         ))
     return out
