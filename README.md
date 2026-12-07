@@ -30,7 +30,9 @@ YAML, the contract.
   down. In our demo a backdoor worked during learning, so the learner put it
   into the policy; `blueprint secpol --check` fails that policy against the
   contract and names the line (for routes between processes the contract
-  lists; a route from a program outside it is for the merge step to drop)
+  lists; a route from a program outside it, such as a shell, it does not flag:
+  in the QPP demo a short script of ours drops it, and Blueprint does not merge
+  policies yet)
   ([codelab, "Check what it learned against the design"](docs/codelab/qnx-secure-image.md)).
 
 Other trace tools check a trace against general rules: priority inversion, a
@@ -43,10 +45,12 @@ got its contract from `blueprint init` on a healthy trace. When the qpp server
 is stopped, no client reconnects and the consumer waits with no error;
 Blueprint names the stopped server. Then the contract wrote the channel rules
 into qpp for a secure aarch64 image. The rest of that policy was learned by
-`secpolgenerate`; our merge script dropped the learned shell route into qpp and
+`secpolgenerate`; a short script of ours dropped the learned shell route into qpp and
 two rules were added by hand, each with a comment. qpp, its publisher and its
 consumers ran with no refusals, and the shell, which the contract never lists,
-got `Operation not permitted` on all 99 attempts
+got `Operation not permitted` on all 99 attempts (the project's own start
+script checks from the shell that qpp is ready, so that check is refused too
+and runs out after 100 polls)
 ([evidence](demo/external/qpp/secpol/evidence),
 [codelab](docs/codelab/qnx-foreign-service.md)).
 
@@ -70,12 +74,12 @@ paths the trace never exercised, and waits that began before the trace need a
 
 ## For judges
 
-Links point at release v0.3.2, so the lines stay where they are.
+Code links point at release v0.3.2, so the lines stay where they are. The external demos, the third codelab and the fixes made since live on main.
 
 | Criterion | Where to look | What it shows |
 |---|---|---|
-| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; 137 tests at v0.3.2, 142 on main |
-| Design | `blueprint demo`, [the reports](https://dmitriytopka.github.io/qnx-blueprint/), [`action.yml`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/action.yml) | one command with no target: after a clean `pip install` it writes 15 HTML reports in 3.6 s on an M2 Mac; JUnit XML and a GitHub Action for CI |
+| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; on 11 healthy traces from 5 other public QNX projects the checks raised no false alarm ([list](docs/FOREIGN_TRACES.md)); 137 tests at v0.3.2, 142 on main |
+| Design | `blueprint demo`, [the reports](https://dmitriytopka.github.io/qnx-blueprint/), [`action.yml`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/action.yml) | one command with no target: after a clean `pip install` it writes 15 HTML reports in 3.6 s on an M2 Mac; JUnit XML and a GitHub Action for CI: [a passing run](https://github.com/DmitriyTopka/qnx-blueprint/actions/runs/47806079233/job/146584236392) and [a run where it fails the deadlock trace](https://github.com/DmitriyTopka/qnx-blueprint/actions/runs/47806079233/job/146584236395) |
 | Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/socketcan) | who uses it: a cockpit team whose screen must keep `cycle_ms` while a process behind it hangs, which only a real-time kernel can promise, and a team turning on secure mode that cannot check a learned policy of hundreds of lines by hand. A broken design fails the build before an image is flashed. Tried on BlackBerry's qpp, unchanged (a stopped server found; on main it runs under a policy whose qpp rules come from its contract, [qpp/secpol](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp/secpol)), and on the SocketCAN driver through a small shim of ours |
 | Innovation & AI Creativity | [`explain.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/explain.py), [`review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/review.py), [`mcp_server.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/mcp_server.py) | Claude explains and reviews but never judges: the 14 explanations and one review on record cite 140 trace events, and each id is checked against the events Claude was given; an id it was not given would be dropped, as a test pins ([`tests/test_review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/main/tests/test_review.py)) |
 | Codelab bonus | [the contract codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/), [the secure-image codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/secure-image/), [the QPP codelab](https://dmitriytopka.github.io/qnx-blueprint/codelab/foreign-service/) | a secure QNX 8.0 image from a policy you can check, with [a recorded live run](https://youtu.be/OHoixOUmPH8). Submitted to the QNX codelabs repository as [pull request #74](https://github.com/qnx/codelabs/pull/74), which the organizers confirmed is what enters it for the Best Codelab prize |
@@ -453,8 +457,8 @@ manager, that appears in only one of the runs.
 
 ## Against a plain liveness check
 
-How much would a simple health check catch? We ran one over the same 23
-traces: fail the build if a server in the contract died. It caught 4 of the
+How much would a simple health check catch? We ran one over 23 recorded
+traces (our 15 scenarios, 4 of qpp, 4 of SocketCAN): fail the build if a server in the contract died. It caught 4 of the
 15 runs Blueprint fails, all four of them deaths. It missed the other 11, five
 hangs, two deadlocks, two backdoors and two timing faults, because in each of
 them every process was still alive. And it failed one healthy design,
