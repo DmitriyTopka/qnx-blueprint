@@ -204,7 +204,7 @@ cd qnx-blueprint
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 python3 -m pip install .
 blueprint demo</code></pre>
-<p>No QNX target, SDP or API key needed. Or read the step-by-step <a href='codelab/'>codelab</a>, and its companion that boots QNX 8.0 in fully secure mode from a policy you can check: <a href='codelab/secure-image/'>Lock a QNX 8.0 system to its design</a>.</p>
+<p>No QNX target, SDP or API key needed. Or read the step-by-step <a href='codelab/'>codelab</a>, and its companion that boots QNX 8.0 in fully secure mode from a policy you can check: <a href='codelab/secure-image/'>Lock a QNX 8.0 system to its design</a>. A third one does the same to BlackBerry's QPP, unchanged: <a href='codelab/foreign-service/'>Hold a QNX service you did not write to its design</a>.</p>
 <h2>Every recorded scenario</h2>
 <p>Traces recorded on QNX 8.0 x86_64 in QEMU from the demo cockpit. Each report is the HTML Blueprint writes;
 open the Perfetto file at <a href='https://ui.perfetto.dev'>ui.perfetto.dev</a> to see every message as an arrow
@@ -253,6 +253,9 @@ def main(out: str) -> int:
     os.makedirs(os.path.join(out, "codelab", "secure-image"))
     with open(os.path.join(out, "codelab", "secure-image", "index.html"), "w", encoding="utf-8") as f:
         f.write(codelab(os.path.join(ROOT, "docs", "codelab", "qnx-secure-image.md"), "../../"))
+    os.makedirs(os.path.join(out, "codelab", "foreign-service"))
+    with open(os.path.join(out, "codelab", "foreign-service", "index.html"), "w", encoding="utf-8") as f:
+        f.write(codelab(os.path.join(ROOT, "docs", "codelab", "qnx-foreign-service.md"), "../../"))
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"site in {out}: {len(os.listdir(reports))} report files")
     return 0

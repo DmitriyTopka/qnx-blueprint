@@ -534,3 +534,5 @@ Duration: 1:00
 The companion codelab,
 [Check a QNX system's architecture on every build](https://dmitriytopka.github.io/qnx-blueprint/codelab/),
 checks the same contract against kernel traces in CI.
+[Hold a QNX service you did not write to its design](https://dmitriytopka.github.io/qnx-blueprint/codelab/foreign-service/)
+does all of this to BlackBerry's QPP, without changing a line of it.
