@@ -103,7 +103,7 @@ def draft(trace: kev.Trace, model: ipc.IpcModel, processes: List[str], source: s
         if tx.t_reply is None or tx.status != "replied":
             continue
         client, server = model.name(tx.client_pid), model.name(tx.server_pid)
-        if client in processes and server in processes and client != server:
+        if client in processes and server in processes:   # a self-edge needs a budget too
             lat.setdefault(server, []).append((tx.t_reply - tx.t_send) / trace.cycles_per_sec * 1000)
     seconds = trace.seconds(trace.events[-1].t_cycles - trace.events[0].t_cycles) if trace.events else 0
     lines = [

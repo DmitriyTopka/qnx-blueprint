@@ -179,8 +179,8 @@ def build_prompt(finding: checks.Finding, pack: List[dict], con: contract_mod.Co
                  contract_text: str, sources: Dict[str, str]) -> str:
     parts = [
         "Finding from the checker:",
-        json.dumps({k: finding.to_json()[k] for k in ("check", "severity", "title", "detail", "processes")},
-                   indent=1),
+        json.dumps({k: (finding.prompt_detail or finding.detail) if k == "detail" else finding.to_json()[k]
+                    for k in ("check", "severity", "title", "detail", "processes")}, indent=1),
         "\nTrace events (ids are what you cite; negative ids are end-of-trace states):",
         "\n".join(f"[{l['id']}] {'' if l['t_ms'] is None else str(l['t_ms']) + ' ms '}{l['what']}" for l in pack),
         f"\nArchitecture contract ({os.path.basename(con.source) or 'blueprint.yaml'}):\n{contract_text.strip()}",

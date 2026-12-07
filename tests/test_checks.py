@@ -91,6 +91,40 @@ class LateTraces(unittest.TestCase):
         self.assertEqual(self.run_late("ok-late"), [])
 
 
+class ProcWait(unittest.TestCase):
+    """A shell in waitpid() sits REPLY-blocked on procnto until its child exits
+    (_PROC_WAIT, 0x11). Found on a public Pi 5 trace of another project."""
+
+    def stuck(self, msg_type):
+        import yaml
+        from blueprint import ipc
+        with open(os.path.join(HERE, "..", "demo", "cockpit", "blueprint.yaml"), encoding="utf-8") as f:
+            con = contract.parse(yaml.safe_load(f.read().replace("camera", "procnto-smp-instr")))
+        real_build, real_name = ipc.build, ipc.IpcModel.name
+
+        def build(trace):
+            model = real_build(trace)
+            for tx in model.transactions:
+                if real_name(model, tx.server_pid) == "camera":
+                    tx.msg_type = msg_type
+            return model
+
+        ipc.build = build
+        ipc.IpcModel.name = lambda self, pid: ("procnto-smp-instr" if real_name(self, pid) == "camera"
+                                               else real_name(self, pid))
+        try:
+            findings, _ = checks.run(kev.read(os.path.join(HERE, "..", "demo", "cockpit", "traces", "camera-hang.kev")), con)
+        finally:
+            ipc.build, ipc.IpcModel.name = real_build, real_name
+        return [f for f in findings if f.check == "stuck-reply"]
+
+    def test_waitpid_on_procnto_is_not_a_stuck_reply(self):
+        self.assertEqual(self.stuck(checks.PROC_WAIT), [])
+
+    def test_other_messages_to_procnto_still_count(self):
+        self.assertNotEqual(self.stuck(0x101 + 7), [])
+
+
 class ContractValidation(unittest.TestCase):
     def test_rejects_unknown_process_in_allow(self):
         with self.assertRaises(contract.ContractError):

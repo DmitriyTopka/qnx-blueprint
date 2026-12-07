@@ -63,6 +63,20 @@ class Draft(unittest.TestCase):
         self.assertRegex(text, r"- camera -> camera +# 2 messages, same program")
         self.assertEqual(con.allow - {("camera", "camera")}, DESIGNED.allow)
 
+    def test_a_self_edge_gets_a_budget_from_its_own_replies(self):
+        # Found on public traces of other projects: init left the replies of "x -> x" out of
+        # x's budget, and check then failed the draft on the trace it came from.
+        real_name = ipc.IpcModel.name
+        ipc.IpcModel.name = lambda self, pid: "display" if real_name(self, pid) == "camera" else real_name(self, pid)
+        try:
+            con, _, _ = draft("ok")     # camera, now "display", is asked only by display
+            findings, _ = checks.run(kev.read(os.path.join(TRACES, "ok.kev")), con)
+        finally:
+            ipc.IpcModel.name = real_name
+        self.assertIn(("display", "display"), con.allow)
+        self.assertIn("display", con.reply_budget_ms)   # from the self-edge replies alone
+        self.assertEqual([f.check for f in findings if f.severity == checks.ERROR], [])
+
     def test_budgets_have_headroom_and_round_numbers(self):
         con, text, _ = draft("ok")
         self.assertIn("slowest reply seen", text)

@@ -74,7 +74,7 @@ Links point at release v0.3.2, so the lines stay where they are.
 
 | Criterion | Where to look | What it shows |
 |---|---|---|
-| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; 137 tests at v0.3.2, 139 on main |
+| Technological Implementation | [`kev.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/kev.py), [`ipc.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/ipc.py), [`checks.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/checks.py), [docs/TRACEPRINTER.md](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/docs/TRACEPRINTER.md) | the trace format read from scratch and compared with QNX's `traceprinter`: 1,071,509 events in 25 traces, none missing or different; 137 tests at v0.3.2, 142 on main |
 | Design | `blueprint demo`, [the reports](https://dmitriytopka.github.io/qnx-blueprint/), [`action.yml`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/action.yml) | one command with no target: after a clean `pip install` it writes 15 HTML reports in 3.6 s on an M2 Mac; JUnit XML and a GitHub Action for CI |
 | Potential Impact | [demo/external/qpp](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp), [demo/external/socketcan](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/socketcan) | who uses it: a cockpit team whose screen must keep `cycle_ms` while a process behind it hangs, which only a real-time kernel can promise, and a team turning on secure mode that cannot check a learned policy of hundreds of lines by hand. A broken design fails the build before an image is flashed. Tried on BlackBerry's qpp, unchanged (a stopped server found; on main it runs under a policy whose qpp rules come from its contract, [qpp/secpol](https://github.com/DmitriyTopka/qnx-blueprint/tree/main/demo/external/qpp/secpol)), and on the SocketCAN driver through a small shim of ours |
 | Innovation & AI Creativity | [`explain.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/explain.py), [`review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/review.py), [`mcp_server.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/v0.3.2/blueprint/mcp_server.py) | Claude explains and reviews but never judges: the 14 explanations and one review on record cite 140 trace events, and each id is checked against the events Claude was given; an id it was not given would be dropped, as a test pins ([`tests/test_review.py`](https://github.com/DmitriyTopka/qnx-blueprint/blob/main/tests/test_review.py)) |
@@ -153,7 +153,10 @@ cycle_ms:                   # real-time loops, from the client's side:
 
 `reply_budget_ms` is the server's promise, `cycle_ms` the client's deadline:
 display draws a frame about every 55 ms and needs nav's answer for each one.
-The demo's `realtime.yaml` is `blueprint.yaml` plus that line.
+The demo's `realtime.yaml` is `blueprint.yaml` plus that line and
+`also_ours: [media]`: media is the demo's background load, outside the design
+and the checks, and reports show its CPU time. Times of processes that are
+not yours (usually QNX's own services) are left out.
 
 To start from a system that already runs, record a trace and let Blueprint
 write the first draft:

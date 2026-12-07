@@ -45,9 +45,16 @@ class Finding:
     processes: List[str]
     events: List[int] = field(default_factory=list)
     data: dict = field(default_factory=dict)
+    # What the explainer sees as detail, when it differs from the report's:
+    # the report leaves out CPU times of processes that are not ours, the
+    # explainer gets them (the trace is the user's own), and the cached demo
+    # explanations were made from that full text.
+    prompt_detail: str = ""
 
     def to_json(self) -> dict:
-        return dict(self.__dict__)
+        d = dict(self.__dict__)
+        d.pop("prompt_detail")
+        return d
 
 
 @dataclass
@@ -227,6 +234,8 @@ def check_stuck_replies(ctx: Context, cycles: List[List[str]]) -> List[Finding]:
         stopped = _stopped(ctx, w.server_pid, tx.server_tid if tx else None)
         if not stopped and tx is not None and waits_for_data(ctx, tx):
             continue  # a read parked in the server until data comes: cycle_ms checks that it comes
+        if tx is not None and tx.msg_type == PROC_WAIT and w.server.startswith("procnto"):
+            continue  # waitpid(): a parent waiting for its child to exit, not a server that hangs
         holder = _last_state(ctx, w.server_pid, tx.server_tid) if tx and tx.server_tid is not None else None
         # If the contract plans for this server failing, the hang itself is a
         # known failure mode; whether it hurt anyone is the isolation check's call.
@@ -305,6 +314,9 @@ def _last_state(ctx: Context, pid: Optional[int], tid: Optional[int]) -> Optiona
 # answered when data comes. While it waits, the thread that took it sits in
 # one of these states (io-sock: CONDVAR) or goes back to MsgReceive.
 READ_TYPES = {0x101, 0x11E}
+# _PROC_WAIT (sys/procmsg.h, _PROCMGR_BASE + 1): waitpid() and friends. procnto
+# holds it until a child exits, so a shell waiting on its command sits here.
+PROC_WAIT = 0x11
 WAIT_STATES = {ipc.STATE_RECEIVE, 11, 14, 16, 17}  # RECEIVE, SIGWAITINFO, CONDVAR, INTR, SEM
 
 
@@ -862,21 +874,24 @@ def check_priority_inversion(ctx: Context) -> List[Finding]:
         culprits = sorted(e["culprits"].items(), key=lambda kv: -kv[1])
         who = ", ".join(f"{name} (priority {pm})" + (f" {ctx.ms(c):.1f} ms" if ctx.contract.is_ours(name) else "")
                         for (name, pm), c in culprits[:3])
+        who_all = ", ".join(f"{name} (priority {pm}) {ctx.ms(c):.1f} ms" for (name, pm), c in culprits[:3])
         why = (f"its channel was created with _NTO_CHF_FIXED_PRIORITY, so {server} keeps priority "
                f"{e['ps']} instead of taking {client}'s {e['pc']}" if fixed else
                f"{server} ran at priority {e['ps']} although {client} waited at {e['pc']}")
         events = [tx.send_event] + e["events"] + ([tx.reply_event] if tx.reply_event is not None else [])
+        head = (f"{e['count']} messages from {client} to {server} sat behind threads with a priority "
+                f"between the two: {why}. Lost time per message up to {worst:.1f} ms "
+                f"(limit {limit:g} ms), {ctx.ms(e['lost']):.1f} ms in total. CPU time taken meanwhile: ")
         out.append(Finding(
             "priority-inversion", ERROR,
             f"{client} waits on {server} behind lower priority work",
-            f"{e['count']} messages from {client} to {server} sat behind threads with a priority "
-            f"between the two: {why}. Lost time per message up to {worst:.1f} ms "
-            f"(limit {limit:g} ms), {ctx.ms(e['lost']):.1f} ms in total. CPU time taken meanwhile: {who}.",
+            f"{head}{who}.",
             [client, server], events,
             {"messages": e["count"], "worst_ms": round(worst, 1), "total_ms": round(ctx.ms(e["lost"]), 1),
              "client_priority": e["pc"], "server_priority": e["ps"], "fixed_priority_channel": fixed,
              "culprits": [{"process": n, "priority": pm,
                            "ms": round(ctx.ms(c), 1) if ctx.contract.is_ours(n) else None}
                           for (n, pm), c in culprits]},
+            prompt_detail=f"{head}{who_all}." if who_all != who else "",
         ))
     return out

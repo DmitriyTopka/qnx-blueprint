@@ -30,3 +30,7 @@ priority_inversion_ms: 2
 # explanations for the demo stay valid.
 cycle_ms:
   display -> nav: 100
+
+# media is the background load the demo runs: ours, outside the design and the
+# checks, but reports show its CPU time.
+also_ours: [media]
