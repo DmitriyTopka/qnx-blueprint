@@ -1,0 +1,2818 @@
+{
+ "recorded": "2026-12-09",
+ "target": "QNX 8.0, x86_64, QEMU (mkqnximage), 2 vCPUs",
+ "rounds": 20,
+ "events": 10678882,
+ "runs": [
+  {
+   "round": "r01",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": false
+  },
+  {
+   "round": "r03",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "deadlock",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge",
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "camera-hang",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "camera-hang-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "camera-dies",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": false
+  },
+  {
+   "round": "r16",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "camera-dies-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "slow-reply",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "ok-late",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "deadlock-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "wait-cycle"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "camera-hang-late",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "isolation"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "prio-inversion",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "priority-inversion",
+    "reply-budget"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": false
+  },
+  {
+   "round": "r02",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "prio-inversion-fixed",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r01",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": false
+  },
+  {
+   "round": "r19",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "pass",
+   "checks": [],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "resmgr-ok",
+   "expect": "pass",
+   "got": "fail",
+   "checks": [
+    "reply-budget"
+   ],
+   "as_expected": false
+  },
+  {
+   "round": "r01",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r02",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r03",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r04",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r05",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r06",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r07",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r08",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r09",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r10",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r11",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r12",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r13",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r14",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r15",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r16",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r17",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r18",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r19",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  },
+  {
+   "round": "r20",
+   "scenario": "resmgr-backdoor",
+   "expect": "fail",
+   "got": "fail",
+   "checks": [
+    "unexpected-edge"
+   ],
+   "as_expected": true
+  }
+ ]
+}

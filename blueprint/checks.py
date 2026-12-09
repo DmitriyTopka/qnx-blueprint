@@ -222,8 +222,13 @@ def check_stuck_replies(ctx: Context, cycles: List[List[str]]) -> List[Finding]:
         if w.server_pid in ctx.model.deaths:
             continue  # reported by the isolation check
         tx = _open_tx(ctx, w) if w.send_event is not None else None
-        t_start = tx.t_send if tx else ctx.trace.events[0].t_cycles if ctx.trace.events else ctx.t_end
-        waited = ctx.ms(ctx.t_end - t_start)   # a snapshot wait lasted at least the whole trace
+        seen = None if tx else _last_seen(ctx, w.pid, w.tid)
+        t_start = (tx.t_send if tx else seen if seen is not None
+                   else ctx.trace.events[0].t_cycles if ctx.trace.events else ctx.t_end)
+        # A wait only the snapshot shows lasted the whole trace, unless the thread
+        # was busy in the trace: then it blocked after its last event there, maybe
+        # after the trace stopped and before pidin ran.
+        waited = ctx.ms(ctx.t_end - t_start)
         budget = ctx.contract.budget_for(w.server)
         if budget is not None and waited <= budget:
             continue  # still within budget when the trace stopped
@@ -244,7 +249,9 @@ def check_stuck_replies(ctx: Context, cycles: List[List[str]]) -> List[Finding]:
             "stuck-reply", WARNING if planned else ERROR,
             f"{w.server} took a message from {w.process} and never replied",
             f"{w.process} thread {w.tid} has been REPLY-blocked on {w.server} for "
-            + (f"{waited:.0f} ms" if w.source == "trace" else f"the whole trace ({waited:.0f} ms) and was already blocked when it started")
+            + (f"{waited:.0f} ms" if w.source == "trace" else
+               f"at least {waited:.0f} ms, since its last event in the trace" if seen is not None else
+               f"the whole trace ({waited:.0f} ms) and was already blocked when it started")
             + f" (budget {budget if budget is not None else 'none'} ms). "
             + (stopped[0] if stopped else
                "The server is itself blocked." if server_blocked else
@@ -261,6 +268,19 @@ def check_stuck_replies(ctx: Context, cycles: List[List[str]]) -> List[Finding]:
              "server_stopped": bool(stopped)},
         ))
     return out
+
+
+def _last_seen(ctx: Context, pid: int, tid: int) -> Optional[int]:
+    """When a thread last sent or got a reply in the trace, None if it never
+    did. A state record alone does not count: a late trace starts with one for
+    every thread, blocked ones included."""
+    last = None
+    for tx in ctx.model.transactions:
+        if tx.client_pid == pid and tx.client_tid == tid:
+            for t in (tx.t_send, tx.t_reply):
+                if t is not None and (last is None or t > last):
+                    last = t
+    return last
 
 
 def _stopped(ctx: Context, server_pid: Optional[int], server_tid: Optional[int]):

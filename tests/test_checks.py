@@ -91,6 +91,25 @@ class LateTraces(unittest.TestCase):
         self.assertEqual(self.run_late("ok-late"), [])
 
 
+class SnapshotAfterTrace(unittest.TestCase):
+    """pidin runs after the trace stops, so a thread busy all through the trace
+    can send once more and show up REPLY-blocked only in the snapshot. Found in
+    one of 20 repeated recordings of prio-inversion (docs/REPEATS.md)."""
+
+    def stuck(self, pidin_line):
+        base = os.path.join(HERE, "..", "demo", "cockpit", "traces", "prio-inversion")
+        with open(base + ".pidin", encoding="utf-8") as f:
+            text = f.read()
+        old = "system/bin/display            30r NANOSLEEP                                  "
+        self.assertIn(old, text)
+        snap = snapshot.parse(text.replace(old, pidin_line))
+        findings, _ = checks.run(kev.read(base + ".kev"), CONTRACT, snap)
+        return [f for f in findings if f.check == "stuck-reply" and f.severity == checks.ERROR]
+
+    def test_a_thread_busy_in_the_trace_was_not_blocked_all_along(self):
+        self.assertEqual(self.stuck("system/bin/display            30r REPLY          610327                      "), [])
+
+
 class ProcWait(unittest.TestCase):
     """A shell in waitpid() sits REPLY-blocked on procnto until its child exits
     (_PROC_WAIT, 0x11). Found on a public Pi 5 trace of another project."""
