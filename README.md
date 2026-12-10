@@ -463,8 +463,8 @@ manager, that appears in only one of the runs.
 Our own demo, recorded again: every scenario 20 more times on the same QNX 8.0
 image, 300 runs and 10,678,882 events. Every broken build was caught in all 20
 runs by exactly the checks it was built to show, and the structural checks
-gave the same answer every time. Five of 120 healthy runs went over a 20 ms
-reply budget once, on time the emulator lost, and one run found a bug in the
+gave the same answer every time. Five of 120 healthy runs went over a reply
+budget once, on time the emulator lost, and one run found a bug in the
 stuck-reply check that is now fixed. The table, the traces and
 `python tools/check_repeats.py` are in [docs/REPEATS.md](docs/REPEATS.md).
 
